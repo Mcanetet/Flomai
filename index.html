@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flomai — Catálogo B2B | Distribuidora, Importadora y Exportadora</title>
-  <meta name="description" content="Flomai: partner B2B desde la Quinta Región (2021). Perfumes árabes, hogar, limpieza, papel higiénico, toallas, pañales de adultos, apósitos y toallas desinfectantes. www.flomai.cl" />
-  <meta name="theme-color" content="#F7F6F3" />
+  <title>Flomai — Distribuye y vende B2B | Quinta Región</title>
+  <meta name="description" content="Flomai distribuye y vende B2B desde la Quinta Región (2021): perfumes árabes, hogar, limpieza, papel higiénico, toallas, pañales de adultos, apósitos y toallas desinfectantes. www.flomai.cl" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -13,7 +13,9 @@
 </head>
 <body>
   <header class="site-header" data-header>
-    <a class="logo" href="#inicio">Flomai</a>
+    <a class="logo" href="#inicio" aria-label="Flomai inicio">
+      <img class="logo-img" src="assets/logo-flomai-header.jpg" alt="Flomai" />
+    </a>
     <nav class="nav" data-nav>
       <a href="#catalogo">Catálogo</a>
       <a href="#historia">Empresa</a>
@@ -28,33 +30,59 @@
 
   <main>
     <section class="hero" id="inicio">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="grid-fade"></span>
+      </div>
+
       <div class="hero-copy">
-        <p class="brand">Flomai</p>
-        <h1>Abastecimiento B2B desde la Quinta Región.</h1>
-        <p class="lead">Importamos, distribuimos y exportamos perfumes árabes e insumos de hogar, higiene y limpieza para empresas que necesitan stock estable.</p>
+        <div class="brand-lockup">
+          <img class="brand-logo" src="assets/logo-flomai.jpg" alt="Flomai" />
+        </div>
+        <h1>Distribuimos y vendemos B2B desde la Quinta Región.</h1>
+        <p class="lead">Perfumes árabes e insumos de hogar, higiene y limpieza para empresas que necesitan stock estable y compra clara.</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#catalogo">Ver catálogo</a>
           <a class="btn btn-line" href="#contacto">Hablar con ventas</a>
         </div>
         <p class="hero-meta">Desde 2021 · Quinta Región · www.flomai.cl</p>
       </div>
-      <div class="hero-visual">
-        <img src="assets/hero-pacifico.jpg" alt="Operación comercial Flomai" />
+
+      <div class="hero-showcase" aria-label="Líneas Flomai">
+        <div class="showcase-track">
+          <figure>
+            <img src="assets/producto-perfumes.jpg" alt="" />
+            <figcaption>Perfumes</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/producto-papel-higienico.jpg" alt="" />
+            <figcaption>Higiene</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/producto-toallas-adsorbentes.jpg" alt="" />
+            <figcaption>Toallas</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/producto-panales-adultos.jpg" alt="" />
+            <figcaption>Cuidado</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/producto-limpieza.jpg" alt="" />
+            <figcaption>Limpieza</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/producto-hogar.jpg" alt="" />
+            <figcaption>Hogar</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="strip" aria-label="Qué hacemos">
+    <section class="strip" aria-label="A quién comercializamos">
       <div class="strip-item">
-        <strong>Importa</strong>
-        <span>Selección internacional con criterio comercial</span>
-      </div>
-      <div class="strip-item">
-        <strong>Distribuye</strong>
-        <span>Mayoristas, retail e instituciones</span>
-      </div>
-      <div class="strip-item">
-        <strong>Exporta</strong>
-        <span>Proyección desde la Quinta Región</span>
+        <strong>Comercializamos</strong>
+        <span>Para retail, mayoristas y minoristas</span>
       </div>
     </section>
 
@@ -79,7 +107,7 @@
       <div class="catalog-grid" data-catalog>
         <article class="product" data-category="perfumes">
           <div class="product-media">
-            <img src="assets/perfumes-arabes.jpg" alt="Perfumes árabes" />
+            <img src="assets/producto-perfumes.jpg" alt="Perfumes árabes" />
           </div>
           <div class="product-body">
             <p class="product-cat">Perfumes árabes</p>
@@ -87,15 +115,15 @@
             <p>Línea aromática para retail y mayoristas. Formatos comerciales bajo consulta.</p>
             <div class="product-meta">
               <span>Canal B2B</span>
-              <span>Importación · Distribución</span>
+              <span>Distribución</span>
             </div>
             <a class="product-link" href="#contacto" data-interest="Perfumes árabes">Solicitar ficha</a>
           </div>
         </article>
 
         <article class="product" data-category="higiene">
-          <div class="product-media tone-a">
-            <img src="assets/cuidado-hogar.jpg" alt="Papel higiénico" />
+          <div class="product-media">
+            <img src="assets/producto-papel-higienico.jpg" alt="Papel higiénico" />
           </div>
           <div class="product-body">
             <p class="product-cat">Higiene</p>
@@ -110,8 +138,8 @@
         </article>
 
         <article class="product" data-category="higiene">
-          <div class="product-media tone-b" aria-hidden="true">
-            <span>TH</span>
+          <div class="product-media">
+            <img src="assets/producto-toallas-adsorbentes.jpg" alt="Toallas adsorbentes" />
           </div>
           <div class="product-body">
             <p class="product-cat">Higiene</p>
@@ -119,15 +147,15 @@
             <p>Toallas de alto rendimiento para hogar, food service y operaciones de limpieza.</p>
             <div class="product-meta">
               <span>Canal B2B</span>
-              <span>Distribución · Exportación</span>
+              <span>Distribución</span>
             </div>
             <a class="product-link" href="#contacto" data-interest="Toallas adsorbentes">Solicitar ficha</a>
           </div>
         </article>
 
         <article class="product" data-category="cuidado">
-          <div class="product-media tone-c" aria-hidden="true">
-            <span>PA</span>
+          <div class="product-media">
+            <img src="assets/producto-panales-adultos.jpg" alt="Pañales de adultos" />
           </div>
           <div class="product-body">
             <p class="product-cat">Cuidado adulto</p>
@@ -142,8 +170,8 @@
         </article>
 
         <article class="product" data-category="cuidado">
-          <div class="product-media tone-d" aria-hidden="true">
-            <span>AP</span>
+          <div class="product-media">
+            <img src="assets/producto-apositos.jpg" alt="Apósitos" />
           </div>
           <div class="product-body">
             <p class="product-cat">Cuidado adulto</p>
@@ -158,8 +186,8 @@
         </article>
 
         <article class="product" data-category="limpieza">
-          <div class="product-media tone-e" aria-hidden="true">
-            <span>TD</span>
+          <div class="product-media">
+            <img src="assets/producto-toallas-desinfectantes.jpg" alt="Toallas desinfectantes" />
           </div>
           <div class="product-body">
             <p class="product-cat">Limpieza</p>
@@ -167,15 +195,15 @@
             <p>Desinfección práctica para oficinas, clínicas, retail y operaciones de servicio.</p>
             <div class="product-meta">
               <span>Canal B2B</span>
-              <span>Importación · Distribución</span>
+              <span>Distribución</span>
             </div>
             <a class="product-link" href="#contacto" data-interest="Toallas desinfectantes">Solicitar ficha</a>
           </div>
         </article>
 
         <article class="product" data-category="hogar">
-          <div class="product-media tone-f" aria-hidden="true">
-            <span>HG</span>
+          <div class="product-media">
+            <img src="assets/producto-hogar.jpg" alt="Línea hogar" />
           </div>
           <div class="product-body">
             <p class="product-cat">Hogar</p>
@@ -190,8 +218,8 @@
         </article>
 
         <article class="product" data-category="limpieza">
-          <div class="product-media tone-g" aria-hidden="true">
-            <span>LM</span>
+          <div class="product-media">
+            <img src="assets/producto-limpieza.jpg" alt="Línea limpieza" />
           </div>
           <div class="product-body">
             <p class="product-cat">Limpieza</p>
@@ -199,7 +227,7 @@
             <p>Insumos de limpieza para empresas, instituciones y redes comerciales.</p>
             <div class="product-meta">
               <span>Canal B2B</span>
-              <span>Distribución · Exportación</span>
+              <span>Distribución</span>
             </div>
             <a class="product-link" href="#contacto" data-interest="Línea limpieza">Solicitar ficha</a>
           </div>
@@ -213,11 +241,11 @@
       <div class="historia-grid">
         <div>
           <p class="eyebrow">Empresa</p>
-          <h2>No somos un catálogo genérico. Somos operación B2B.</h2>
+          <h2>No somos un catálogo genérico. Distribuimos y vendemos.</h2>
         </div>
         <div class="historia-copy">
-          <p>En 2021, desde la Quinta Región, Flomai nació con una decisión distinta: unir fragancias árabes e insumos esenciales bajo la misma disciplina comercial.</p>
-          <p>Mientras el mercado separaba “lujo” de “higiene”, nosotros construimos un puente para mayoristas, retail e instituciones: aroma, limpieza y cuidado con reposición seria.</p>
+          <p>En 2021, desde la Quinta Región, Flomai nació para comercializar con foco B2B: fragancias árabes e insumos esenciales bajo la misma disciplina de venta y distribución.</p>
+          <p>Mientras el mercado separaba “lujo” de “higiene”, nosotros unimos ambas líneas para mayoristas, retail e instituciones: aroma, limpieza y cuidado con reposición seria.</p>
           <dl class="facts">
             <div>
               <dt>Origen</dt>
@@ -229,7 +257,7 @@
             </div>
             <div>
               <dt>Modelo</dt>
-              <dd>B2B</dd>
+              <dd>Distribuye y vende</dd>
             </div>
           </dl>
         </div>
@@ -240,24 +268,24 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Operación</p>
-          <h2>Tres verbos. Una cadena.</h2>
+          <h2>Distribuimos y vendemos. Así de claro.</h2>
         </div>
       </div>
       <div class="ops">
         <article>
           <span>01</span>
-          <h3>Importa</h3>
-          <p>Traemos productos con criterio de margen, rotación y demanda real del canal chileno.</p>
+          <h3>Distribuye</h3>
+          <p>Movemos producto hacia mayoristas, retail e instituciones con continuidad y cobertura.</p>
         </article>
         <article>
           <span>02</span>
-          <h3>Distribuye</h3>
-          <p>Atendemos empresas que necesitan continuidad: menos quiebres, más claridad comercial.</p>
+          <h3>Vende</h3>
+          <p>Comercializamos líneas con criterio de margen, rotación y demanda real del canal.</p>
         </article>
         <article>
           <span>03</span>
-          <h3>Exporta</h3>
-          <p>Proyectamos líneas y relaciones comerciales desde la Quinta Región hacia nuevos destinos.</p>
+          <h3>Repone</h3>
+          <p>Acompañamos la recompra desde la Quinta Región para que tu stock no se corte.</p>
         </article>
       </div>
     </section>
@@ -296,9 +324,8 @@
               <option>Toallas desinfectantes</option>
               <option>Línea hogar</option>
               <option>Línea limpieza</option>
-              <option>Importación</option>
-              <option>Exportación</option>
               <option>Distribución</option>
+              <option>Venta B2B</option>
             </select>
           </label>
           <label>
@@ -317,8 +344,8 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Flomai</strong>
-    <p>Distribuidora · Importadora · Exportadora · B2B</p>
+    <img class="footer-logo" src="assets/logo-flomai-header.jpg" alt="Flomai" />
+    <p>Distribuye y vende · B2B</p>
     <p>Quinta Región, Chile · Desde 2021</p>
     <a href="https://www.flomai.cl">www.flomai.cl</a>
   </footer>
