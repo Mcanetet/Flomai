@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flomai Market — Compra online</title>
+  <meta name="description" content="Marketplace Flomai: perfumes árabes, hogar, higiene y limpieza. Compra como en Mercado Libre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="ml-topbar">
+    <div class="ml-topbar-inner">
+      <span>Envíos a todo Chile · Quinta Región</span>
+      <span><a href="../index.html">Sitio corporativo</a> · <a href="../admin/index.html">Administración</a></span>
+    </div>
+  </div>
+
+  <header class="ml-header">
+    <div class="ml-header-inner">
+      <a class="ml-logo" href="index.html"><img src="../assets/logo-flomai-corte.jpg" alt="Flomai" /></a>
+      <form class="ml-search" data-search-form>
+        <input type="search" name="q" placeholder="Buscar productos, marcas y más…" aria-label="Buscar" data-search-input />
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <div class="ml-header-actions">
+        <a class="ml-cart" href="carrito.html">Carrito <span data-cart-count>0</span></a>
+      </div>
+    </div>
+    <nav class="ml-nav">
+      <div class="ml-nav-inner" data-category-nav></div>
+    </nav>
+  </header>
+
+  <div class="ml-breadcrumb">
+    <a href="../index.html">Flomai</a> › <span>Marketplace</span>
+  </div>
+
+  <div class="ml-layout">
+    <aside class="ml-filters" data-filters>
+      <h2>Filtros</h2>
+      <div class="filter-group">
+        <h3>Categorías</h3>
+        <div data-filter-categories></div>
+      </div>
+      <div class="filter-group">
+        <h3>Precio</h3>
+        <div class="price-inputs">
+          <input type="number" min="0" placeholder="Mínimo" data-price-min />
+          <span>–</span>
+          <input type="number" min="0" placeholder="Máximo" data-price-max />
+          <button type="button" data-price-apply>›</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h3>Envío</h3>
+        <label><input type="checkbox" data-shipping-free /> Envío gratis</label>
+      </div>
+      <div class="filter-group">
+        <h3>Disponibilidad</h3>
+        <label><input type="checkbox" data-in-stock checked /> Con stock</label>
+      </div>
+    </aside>
+
+    <section>
+      <div class="ml-results-head">
+        <p data-results-count>Cargando resultados…</p>
+        <div>
+          <button type="button" class="btn-cart" style="width:auto;padding:8px 12px;margin:0 8px 0 0;display:none" data-toggle-filters>Filtros</button>
+          <select data-sort>
+            <option value="relevance">Más relevantes</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="sales">Más vendidos</option>
+          </select>
+        </div>
+      </div>
+      <div class="ml-grid" data-results></div>
+      <div class="ml-empty" data-empty hidden>No encontramos publicaciones que coincidan con tu búsqueda.</div>
+    </section>
+  </div>
+
+  <footer class="ml-footer">
+    Flomai Market · Distribuye y vende · www.flomai.cl
+  </footer>
+
+  <script src="../js/flomai-store.js"></script>
+  <script src="marketplace.js"></script>
+</body>
+</html>

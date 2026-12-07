@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos | Admin Flomai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body data-page="productos">
+  <div class="admin-shell">
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Productos</h1>
+          <p>Administra el catálogo publicado en el marketplace.</p>
+        </div>
+        <div class="actions">
+          <input data-product-search placeholder="Buscar título o SKU…" style="border:1px solid #e4e9ef;border-radius:8px;padding:10px 12px;min-width:220px" />
+          <a class="btn btn-primary" href="producto-form.html">Subir producto</a>
+          <button class="btn" type="button" data-reset-catalog>Restaurar demo</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody data-products-table></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/flomai-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

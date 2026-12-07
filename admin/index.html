@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Flomai — Acceso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="login-page">
+  <form class="login-card" data-login-form>
+    <img src="../assets/logo-flomai-corte.jpg" alt="Flomai" />
+    <h1>Administración</h1>
+    <p>Gestiona productos, precios, stock y pedidos del marketplace.</p>
+    <p class="login-error" data-login-error hidden>Usuario o contraseña incorrectos.</p>
+    <label>Usuario<input name="user" autocomplete="username" required /></label>
+    <label>Contraseña<input type="password" name="pass" autocomplete="current-password" required /></label>
+    <button type="submit">Entrar al panel</button>
+    <div class="login-hint">
+      Acceso demo: <strong>admin</strong> / <strong>flomai2021</strong>
+    </div>
+    <p style="margin-top:14px;font-size:.85rem"><a href="../marketplace/index.html">← Volver al marketplace</a></p>
+  </form>
+  <script src="../js/flomai-store.js"></script>
+  <script>
+    if (FlomaiStore.isAuthed()) location.href = "dashboard.html";
+    document.querySelector("[data-login-form]").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ok = FlomaiStore.login(fd.get("user"), fd.get("pass"));
+      const err = document.querySelector("[data-login-error]");
+      if (!ok) { err.hidden = false; return; }
+      location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

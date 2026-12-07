@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito | Flomai Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="ml-topbar">
+    <div class="ml-topbar-inner">
+      <span>Revisa tu compra</span>
+      <span><a href="index.html">Seguir comprando</a></span>
+    </div>
+  </div>
+
+  <header class="ml-header">
+    <div class="ml-header-inner">
+      <a class="ml-logo" href="index.html"><img src="../assets/logo-flomai-corte.jpg" alt="Flomai" /></a>
+      <form class="ml-search" action="index.html" method="get">
+        <input type="search" name="q" placeholder="Buscar productos, marcas y más…" />
+        <button type="submit">⌕</button>
+      </form>
+      <div class="ml-header-actions">
+        <a class="ml-cart" href="carrito.html">Carrito <span data-cart-count>0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ml-cart-page">
+    <h1 style="font-weight:400;margin:8px 0 16px">Carrito de compras</h1>
+    <div class="ml-cart-box" data-cart-list></div>
+    <div class="ml-cart-summary" data-cart-summary>
+      <p style="margin:0;color:#666">Productos <strong data-summary-count>0</strong></p>
+      <p class="total" data-summary-total>$0</p>
+      <form class="checkout-form" data-checkout-form>
+        <label>Nombre<input name="nombre" required /></label>
+        <label>Empresa / Rut<input name="empresa" /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Teléfono<input name="telefono" required /></label>
+        <label class="full">Dirección / ciudad<textarea name="direccion" rows="2" required></textarea></label>
+        <button class="btn-buy full" type="submit" style="grid-column:1/-1">Confirmar pedido</button>
+      </form>
+      <p data-order-ok hidden style="color:#00a650;font-weight:600"></p>
+    </div>
+  </div>
+
+  <footer class="ml-footer">Flomai Market · www.flomai.cl</footer>
+
+  <script src="../js/flomai-store.js"></script>
+  <script src="marketplace.js"></script>
+</body>
+</html>

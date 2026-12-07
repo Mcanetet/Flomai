@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha de producto | Admin Flomai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body data-page="form">
+  <div class="admin-shell">
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1 data-form-title>Subir producto</h1>
+          <p data-form-sub>Publica una nueva ficha en el marketplace.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="productos.html">Volver</a>
+        </div>
+      </div>
+
+      <form class="panel" data-product-form>
+        <div class="form-grid">
+          <label class="full">Título de la publicación
+            <input name="title" required placeholder="Ej: Perfume árabe oriental — pack mayorista" />
+          </label>
+          <label>SKU
+            <input name="sku" required placeholder="PERF-ARB-01" />
+          </label>
+          <label>Categoría
+            <select name="category"></select>
+          </label>
+          <label>Precio (CLP)
+            <input name="price" type="number" min="0" required />
+          </label>
+          <label>Precio anterior (opcional)
+            <input name="compareAt" type="number" min="0" />
+          </label>
+          <label>Stock
+            <input name="stock" type="number" min="0" required value="50" />
+          </label>
+          <label>Condición
+            <select name="condition">
+              <option>Nuevo</option>
+              <option>Usado</option>
+            </select>
+          </label>
+          <label class="full">URL de imagen
+            <input name="image" placeholder="../assets/producto-perfumes.jpg" />
+          </label>
+          <label class="full">Descripción
+            <textarea name="description" rows="5" required></textarea>
+          </label>
+          <label><input type="checkbox" name="shippingFree" checked /> Envío gratis</label>
+          <label><input type="checkbox" name="active" checked /> Publicación activa</label>
+          <label><input type="checkbox" name="featured" /> Destacado</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Guardar y publicar</button>
+          <a class="btn" href="productos.html">Cancelar</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="../js/flomai-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

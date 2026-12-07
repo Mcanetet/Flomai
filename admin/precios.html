@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precios y stock | Admin Flomai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body data-page="precios">
+  <div class="admin-shell">
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Precios y stock</h1>
+          <p>Actualiza valores comerciales sin entrar a cada ficha.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-accent" type="button" data-bulk-percent>Ajuste masivo %</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Precio anterior</th>
+                <th>Stock</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-prices-table></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/flomai-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
