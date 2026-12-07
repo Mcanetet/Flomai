@@ -4,77 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Checkout rápido | Flomai</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="marketplace.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="checkout.css" />
 </head>
 <body class="checkout-page">
-  <header class="ml-header checkout-header">
-    <div class="ml-header-inner checkout-header-inner">
-      <a class="ml-logo" href="index.html"><img src="../assets/logo-flomai-corte.jpg" alt="Flomai" /></a>
-      <p class="checkout-secure">Compra segura · 1 solo paso</p>
-      <a class="checkout-back" href="index.html">Seguir comprando</a>
+  <header class="checkout-top">
+    <div class="checkout-top-inner">
+      <a href="index.html" aria-label="Flomai">
+        <img src="../assets/logo-flomai-corte.jpg" alt="Flomai" />
+      </a>
+      <p class="checkout-top-meta">Compra segura · un solo paso</p>
+      <a class="checkout-top-link" href="index.html">Seguir comprando</a>
     </div>
   </header>
 
-  <main class="checkout-wrap" data-checkout-root>
-    <section class="checkout-left">
-      <div class="checkout-card">
-        <div class="checkout-card-head">
-          <h1>Tu compra</h1>
-          <span data-summary-count>0</span> productos
-        </div>
-        <div data-cart-list></div>
+  <main class="checkout-shell" data-checkout-root>
+    <section class="ck-panel">
+      <div class="ck-panel-head">
+        <h1>Tu compra</h1>
+        <p><strong data-summary-count>0</strong> productos</p>
       </div>
+      <div class="ck-list" data-cart-list></div>
     </section>
 
-    <aside class="checkout-right">
-      <div class="checkout-card checkout-pay" data-checkout-panel>
-        <div class="checkout-total-box">
-          <span>Total</span>
+    <aside>
+      <div class="ck-panel ck-pay" data-checkout-panel>
+        <div class="ck-total">
+          <span>Total a pagar</span>
           <strong data-summary-total>$0</strong>
         </div>
 
-        <form class="checkout-mini-form" data-checkout-form>
-          <label>Nombre<input name="nombre" required autocomplete="name" /></label>
-          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
-          <label>Teléfono<input name="telefono" required autocomplete="tel" /></label>
-          <label class="full">Ciudad / dirección<input name="direccion" required autocomplete="street-address" /></label>
+        <form class="ck-form" data-checkout-form>
+          <label>Nombre
+            <input name="nombre" required autocomplete="name" placeholder="Tu nombre" />
+          </label>
+          <label>Email
+            <input type="email" name="email" required autocomplete="email" placeholder="correo@empresa.cl" />
+          </label>
+          <label>Teléfono
+            <input name="telefono" required autocomplete="tel" placeholder="+56 9 ..." />
+          </label>
+          <label class="full">Ciudad / dirección
+            <input name="direccion" required autocomplete="street-address" placeholder="Comuna, ciudad" />
+          </label>
           <input type="hidden" name="empresa" value="" />
         </form>
 
-        <div class="pay-tabs" data-pay-tabs>
-          <button type="button" class="is-active" data-pay-tab="mercadopago">Tarjeta / Mercado Pago</button>
+        <div class="ck-tabs" data-pay-tabs>
+          <button type="button" class="is-active" data-pay-tab="mercadopago">Tarjeta</button>
           <button type="button" data-pay-tab="paypal">PayPal</button>
         </div>
 
-        <div class="pay-panel is-active" data-pay-panel="mercadopago">
-          <p class="pay-help">Paga aquí mismo con tarjeta. Sin salir de esta pantalla.</p>
-          <div id="mpPaymentBrick" class="mp-brick"></div>
-          <p class="pay-fallback" data-mp-fallback hidden>
-            Configura tu Public Key de Mercado Pago en <code>api/config.php</code> para activar el brick de tarjeta.
+        <div class="ck-pane is-active" data-pay-panel="mercadopago">
+          <p class="ck-help">Ingresa tu tarjeta y paga sin salir de esta pantalla.</p>
+          <div id="mpPaymentBrick" class="ck-brick"></div>
+          <p class="ck-fallback" data-mp-fallback>
+            El pago con tarjeta se activa al configurar Mercado Pago en el servidor.
           </p>
         </div>
 
-        <div class="pay-panel" data-pay-panel="paypal">
-          <p class="pay-help">Paga con PayPal sin cambiar de página.</p>
-          <div id="paypalButtons" class="paypal-box"></div>
-          <p class="pay-fallback" data-pp-fallback hidden>
-            Configura tu Client ID de PayPal en <code>api/config.php</code>.
+        <div class="ck-pane" data-pay-panel="paypal">
+          <p class="ck-help">Paga con PayPal en este mismo paso.</p>
+          <div id="paypalButtons" class="ck-paypal"></div>
+          <p class="ck-fallback" data-pp-fallback>
+            PayPal se activa al configurar las credenciales en el servidor.
           </p>
         </div>
 
-        <p class="pay-status" data-pay-status hidden></p>
+        <p class="ck-status" data-pay-status hidden></p>
       </div>
 
-      <div class="checkout-card checkout-success" data-success-panel hidden>
-        <h2>¡Listo!</h2>
-        <p data-success-msg>Tu pago fue recibido.</p>
-        <a class="btn-buy" href="index.html">Volver al marketplace</a>
+      <div class="ck-panel ck-success" data-success-panel hidden>
+        <h2>¡Pago listo!</h2>
+        <p data-success-msg>Tu compra fue confirmada.</p>
+        <a href="index.html">Volver al marketplace</a>
       </div>
     </aside>
   </main>
 
-  <footer class="ml-footer">Flomai · Checkout rápido</footer>
+  <footer class="checkout-foot">Flomai · Checkout seguro</footer>
 
   <script src="../js/flomai-store.js"></script>
   <script src="https://sdk.mercadopago.com/js/v2"></script>

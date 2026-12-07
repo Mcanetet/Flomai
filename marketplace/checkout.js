@@ -18,6 +18,12 @@
     el.classList.toggle("is-error", Boolean(isError));
   };
 
+  const setFallback = (sel, visible) => {
+    const el = $(sel);
+    if (!el) return;
+    el.classList.toggle("is-visible", Boolean(visible));
+  };
+
   const getBuyer = () => {
     const form = $("[data-checkout-form]");
     if (!form) return null;
@@ -102,25 +108,25 @@
     if (!list) return;
 
     if (!items.length) {
-      list.innerHTML = `<div class="checkout-empty">Tu carrito está vacío. <a href="index.html">Volver al marketplace</a></div>`;
+      list.innerHTML = `<div class="ck-empty">Tu carrito está vacío. <a href="index.html">Volver al marketplace</a></div>`;
       return;
     }
 
     list.innerHTML = items
       .map(
-        (i) => `<article class="checkout-line">
-          <img src="${i.product.image}" alt="" />
-          <div>
+        (i) => `<article class="ck-item">
+          <div class="ck-item-media"><img src="${i.product.image}" alt="" /></div>
+          <div class="ck-item-info">
             <h3>${i.product.title}</h3>
-            <p>${S.formatCLP(i.product.price)}</p>
-            <div class="checkout-qty">
+            <p class="price">${S.formatCLP(i.product.price)} c/u</p>
+            <div class="ck-controls">
               <button type="button" data-dec="${i.id}" aria-label="Menos">−</button>
               <span>${i.qty}</span>
               <button type="button" data-inc="${i.id}" aria-label="Más">+</button>
-              <button type="button" class="linkish" data-remove="${i.id}">Quitar</button>
+              <button type="button" class="remove" data-remove="${i.id}">Quitar</button>
             </div>
           </div>
-          <strong>${S.formatCLP(i.lineTotal)}</strong>
+          <div class="ck-item-total">${S.formatCLP(i.lineTotal)}</div>
         </article>`
       )
       .join("");
@@ -172,15 +178,14 @@
   const mountMercadoPagoBrick = async () => {
     const amount = S.cartTotal();
     const box = $("#mpPaymentBrick");
-    const fallback = $("[data-mp-fallback]");
     if (!box) return;
 
     if (!paymentConfig?.mercadopago?.ready || !window.MercadoPago) {
-      if (fallback) fallback.hidden = false;
+      setFallback("[data-mp-fallback]", true);
       box.innerHTML = "";
       return;
     }
-    if (fallback) fallback.hidden = true;
+    setFallback("[data-mp-fallback]", false);
     if (!amount) {
       box.innerHTML = "";
       return;
@@ -271,15 +276,14 @@
 
   const renderPayPal = async () => {
     const holder = $("#paypalButtons");
-    const fallback = $("[data-pp-fallback]");
     if (!holder) return;
 
     if (!paymentConfig?.paypal?.ready) {
-      if (fallback) fallback.hidden = false;
+      setFallback("[data-pp-fallback]", true);
       holder.innerHTML = "";
       return;
     }
-    if (fallback) fallback.hidden = true;
+    setFallback("[data-pp-fallback]", false);
 
     if (!window.paypal) {
       await new Promise((resolve, reject) => {
