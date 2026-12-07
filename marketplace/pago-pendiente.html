@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago pendiente | Flomai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="ml-cart-page" style="max-width:640px;margin:48px auto;padding:0 16px">
+    <div class="ml-cart-summary">
+      <h1 style="margin-top:0;font-weight:500">Pago pendiente</h1>
+      <p data-msg>Tu pago quedó pendiente de acreditación.</p>
+      <a class="btn-cart" href="carrito.html" style="display:inline-flex;width:auto">Volver al carrito</a>
+    </div>
+  </div>
+  <script src="../js/flomai-store.js"></script>
+  <script>
+    const orderId = new URLSearchParams(location.search).get("order");
+    const provider = new URLSearchParams(location.search).get("provider") || "mercadopago";
+    if (orderId && window.FlomaiStore) {
+      FlomaiStore.updateOrder(orderId, { status: "pendiente", paymentMethod: provider });
+      document.querySelector("[data-msg]").textContent =
+        `Pedido ${orderId}: el pago está pendiente. Cuando se acredite, te confirmamos el despacho.`;
+    }
+  </script>
+</body>
+</html>

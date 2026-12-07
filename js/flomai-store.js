@@ -307,7 +307,13 @@
   const cartTotal = () =>
     cartDetails().reduce((sum, i) => sum + i.lineTotal, 0);
 
-  const placeOrder = (buyer) => {
+  const placeOrder = (buyer, options = {}) => {
+    const {
+      status = "nuevo",
+      paymentMethod = "manual",
+      clearCart = true,
+      deductStock = true,
+    } = options;
     const items = cartDetails();
     if (!items.length) return null;
     const orders = read(ORDERS_KEY, []);
@@ -320,21 +326,38 @@
         title: i.product.title,
         qty: i.qty,
         price: i.product.price,
+        image: i.product.image,
       })),
       total: cartTotal(),
-      status: "nuevo",
+      status,
+      paymentMethod,
     };
-    items.forEach((i) => {
-      const p = getProduct(i.id);
-      if (p) updateStock(i.id, Math.max(0, p.stock - i.qty));
-    });
+    if (deductStock) {
+      items.forEach((i) => {
+        const p = getProduct(i.id);
+        if (p) updateStock(i.id, Math.max(0, p.stock - i.qty));
+      });
+    }
     orders.unshift(order);
     write(ORDERS_KEY, orders);
-    saveCart([]);
+    if (clearCart) saveCart([]);
     return order;
   };
 
+  const updateOrder = (id, patch) => {
+    const orders = read(ORDERS_KEY, []);
+    const idx = orders.findIndex((o) => o.id === id);
+    if (idx < 0) return null;
+    orders[idx] = { ...orders[idx], ...patch, updatedAt: new Date().toISOString() };
+    write(ORDERS_KEY, orders);
+    return orders[idx];
+  };
+
+  const getOrder = (id) => getOrders().find((o) => o.id === id) || null;
+
   const getOrders = () => read(ORDERS_KEY, []);
+
+  const clearCart = () => saveCart([]);
 
   const login = (user, pass) => {
     if (user === "admin" && pass === "flomai2021") {
@@ -394,7 +417,10 @@
     cartCount,
     cartTotal,
     placeOrder,
+    updateOrder,
+    getOrder,
     getOrders,
+    clearCart,
     login,
     logout,
     isAuthed,

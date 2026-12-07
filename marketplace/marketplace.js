@@ -238,15 +238,92 @@
     $("[data-buy]")?.addEventListener("click", () => add(true));
   };
 
+  const setPayStatus = (msg, isError = false) => {
+    const el = $("[data-pay-status]");
+    if (!el) return;
+    el.hidden = !msg;
+    el.textContent = msg || "";
+    el.classList.toggle("is-error", Boolean(isError));
+  };
+
+  const buildCheckoutPayload = (order, buyer) => ({
+    orderId: order.id,
+    buyer,
+    items: order.items.map((i) => ({
+      id: i.id,
+      title: i.title,
+      qty: i.qty,
+      price: i.price,
+    })),
+    total: order.total,
+  });
+
+  const startOnlinePayment = async (provider, order, buyer, submitBtn) => {
+    const endpoint =
+      provider === "paypal"
+        ? "../api/create-paypal.php"
+        : "../api/create-mercadopago.php";
+
+    setPayStatus(
+      provider === "paypal"
+        ? "Creando orden en PayPal…"
+        : "Creando preferencia en Mercado Pago…"
+    );
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Redirigiendo…";
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildCheckoutPayload(order, buyer)),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok || !data.checkoutUrl) {
+        throw new Error(data.error || "No se pudo iniciar el pago");
+      }
+      S.updateOrder(order.id, {
+        status: "esperando_pago",
+        paymentMethod: provider,
+        providerRef: data.preferenceId || data.paypalOrderId || null,
+      });
+      window.location.href = data.checkoutUrl;
+    } catch (err) {
+      setPayStatus(
+        `${err.message}. Revisa api/config.php con tus credenciales, o elige “Pedido sin pago online”.`,
+        true
+      );
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Ir a pagar";
+      }
+    }
+  };
+
   const initCart = () => {
     const list = $("[data-cart-list]");
     if (!list) return;
+
+    const syncPayButton = () => {
+      const method = $('input[name="payment"]:checked')?.value || "mercadopago";
+      const btn = $("[data-pay-submit]");
+      if (!btn) return;
+      if (method === "manual") btn.textContent = "Confirmar pedido";
+      else if (method === "paypal") btn.textContent = "Pagar con PayPal";
+      else btn.textContent = "Pagar con Mercado Pago";
+    };
 
     const paint = () => {
       const items = S.cartDetails();
       syncCartBadge();
       $("[data-summary-count]").textContent = String(S.cartCount());
       $("[data-summary-total]").textContent = S.formatCLP(S.cartTotal());
+      syncPayButton();
+
+      const form = $("[data-checkout-form]");
+      if (form) form.style.display = items.length ? "" : "none";
 
       if (!items.length) {
         list.innerHTML = `<div class="ml-empty">Tu carrito está vacío. <a href="index.html">Ir al marketplace</a></div>`;
@@ -260,7 +337,7 @@
             <div>
               <a href="producto.html?id=${i.id}"><strong>${i.product.title}</strong></a>
               <p style="margin:6px 0;color:#666">${S.formatCLP(i.product.price)}</p>
-              <button type="button" data-remove="${i.id}" style="border:0;background:none;color:#3483fa;cursor:pointer;padding:0">Eliminar</button>
+              <button type="button" data-remove="${i.id}" style="border:0;background:none;color:#1f4a45;cursor:pointer;padding:0">Eliminar</button>
             </div>
             <input type="number" min="1" max="${i.product.stock}" value="${i.qty}" data-qty-id="${i.id}" style="width:70px;padding:8px;border:1px solid #e6e6e6;border-radius:6px" />
             <strong>${S.formatCLP(i.lineTotal)}</strong>
@@ -283,26 +360,57 @@
     };
 
     paint();
+    $$('input[name="payment"]').forEach((el) =>
+      el.addEventListener("change", syncPayButton)
+    );
 
-    $("[data-checkout-form]")?.addEventListener("submit", (e) => {
+    $("[data-checkout-form]")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!S.cartCount()) return;
+      if (!S.cartCount()) {
+        setPayStatus("Agrega productos antes de pagar.", true);
+        return;
+      }
+
       const fd = new FormData(e.target);
-      const order = S.placeOrder({
+      const buyer = {
         nombre: fd.get("nombre"),
         empresa: fd.get("empresa"),
         email: fd.get("email"),
         telefono: fd.get("telefono"),
         direccion: fd.get("direccion"),
+      };
+      const method = String(fd.get("payment") || "mercadopago");
+      const submitBtn = $("[data-pay-submit]");
+      const ok = $("[data-order-ok]");
+      if (ok) ok.hidden = true;
+
+      if (method === "manual") {
+        const order = S.placeOrder(buyer, {
+          status: "nuevo",
+          paymentMethod: "manual",
+          clearCart: true,
+          deductStock: true,
+        });
+        if (!order) return;
+        paint();
+        if (ok) {
+          ok.hidden = false;
+          ok.textContent = `Pedido ${order.id} recibido. Total ${S.formatCLP(order.total)}. Te contactaremos para coordinar.`;
+        }
+        e.target.reset();
+        syncPayButton();
+        return;
+      }
+
+      // Online: crea orden pendiente sin vaciar carrito ni descontar stock aún
+      const order = S.placeOrder(buyer, {
+        status: "esperando_pago",
+        paymentMethod: method,
+        clearCart: false,
+        deductStock: false,
       });
       if (!order) return;
-      paint();
-      const ok = $("[data-order-ok]");
-      if (ok) {
-        ok.hidden = false;
-        ok.textContent = `Pedido ${order.id} recibido. Total ${S.formatCLP(order.total)}. Te contactaremos para coordinar.`;
-      }
-      e.target.reset();
+      await startOnlinePayment(method, order, buyer, submitBtn);
     });
   };
 

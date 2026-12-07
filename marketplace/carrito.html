@@ -3,52 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carrito | Flomai Market</title>
+  <title>Checkout rápido | Flomai</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="marketplace.css" />
 </head>
-<body>
-  <div class="ml-topbar">
-    <div class="ml-topbar-inner">
-      <span>Revisa tu compra</span>
-      <span><a href="index.html">Seguir comprando</a></span>
-    </div>
-  </div>
-
-  <header class="ml-header">
-    <div class="ml-header-inner">
+<body class="checkout-page">
+  <header class="ml-header checkout-header">
+    <div class="ml-header-inner checkout-header-inner">
       <a class="ml-logo" href="index.html"><img src="../assets/logo-flomai-corte.jpg" alt="Flomai" /></a>
-      <form class="ml-search" action="index.html" method="get">
-        <input type="search" name="q" placeholder="Buscar productos, marcas y más…" />
-        <button type="submit">⌕</button>
-      </form>
-      <div class="ml-header-actions">
-        <a class="ml-cart" href="carrito.html">Carrito <span data-cart-count>0</span></a>
-      </div>
+      <p class="checkout-secure">Compra segura · 1 solo paso</p>
+      <a class="checkout-back" href="index.html">Seguir comprando</a>
     </div>
   </header>
 
-  <div class="ml-cart-page">
-    <h1 style="font-weight:400;margin:8px 0 16px">Carrito de compras</h1>
-    <div class="ml-cart-box" data-cart-list></div>
-    <div class="ml-cart-summary" data-cart-summary>
-      <p style="margin:0;color:#666">Productos <strong data-summary-count>0</strong></p>
-      <p class="total" data-summary-total>$0</p>
-      <form class="checkout-form" data-checkout-form>
-        <label>Nombre<input name="nombre" required /></label>
-        <label>Empresa / Rut<input name="empresa" /></label>
-        <label>Email<input type="email" name="email" required /></label>
-        <label>Teléfono<input name="telefono" required /></label>
-        <label class="full">Dirección / ciudad<textarea name="direccion" rows="2" required></textarea></label>
-        <button class="btn-buy full" type="submit" style="grid-column:1/-1">Confirmar pedido</button>
-      </form>
-      <p data-order-ok hidden style="color:#00a650;font-weight:600"></p>
-    </div>
-  </div>
+  <main class="checkout-wrap" data-checkout-root>
+    <section class="checkout-left">
+      <div class="checkout-card">
+        <div class="checkout-card-head">
+          <h1>Tu compra</h1>
+          <span data-summary-count>0</span> productos
+        </div>
+        <div data-cart-list></div>
+      </div>
+    </section>
 
-  <footer class="ml-footer">Flomai Market · www.flomai.cl</footer>
+    <aside class="checkout-right">
+      <div class="checkout-card checkout-pay" data-checkout-panel>
+        <div class="checkout-total-box">
+          <span>Total</span>
+          <strong data-summary-total>$0</strong>
+        </div>
+
+        <form class="checkout-mini-form" data-checkout-form>
+          <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Teléfono<input name="telefono" required autocomplete="tel" /></label>
+          <label class="full">Ciudad / dirección<input name="direccion" required autocomplete="street-address" /></label>
+          <input type="hidden" name="empresa" value="" />
+        </form>
+
+        <div class="pay-tabs" data-pay-tabs>
+          <button type="button" class="is-active" data-pay-tab="mercadopago">Tarjeta / Mercado Pago</button>
+          <button type="button" data-pay-tab="paypal">PayPal</button>
+        </div>
+
+        <div class="pay-panel is-active" data-pay-panel="mercadopago">
+          <p class="pay-help">Paga aquí mismo con tarjeta. Sin salir de esta pantalla.</p>
+          <div id="mpPaymentBrick" class="mp-brick"></div>
+          <p class="pay-fallback" data-mp-fallback hidden>
+            Configura tu Public Key de Mercado Pago en <code>api/config.php</code> para activar el brick de tarjeta.
+          </p>
+        </div>
+
+        <div class="pay-panel" data-pay-panel="paypal">
+          <p class="pay-help">Paga con PayPal sin cambiar de página.</p>
+          <div id="paypalButtons" class="paypal-box"></div>
+          <p class="pay-fallback" data-pp-fallback hidden>
+            Configura tu Client ID de PayPal en <code>api/config.php</code>.
+          </p>
+        </div>
+
+        <p class="pay-status" data-pay-status hidden></p>
+      </div>
+
+      <div class="checkout-card checkout-success" data-success-panel hidden>
+        <h2>¡Listo!</h2>
+        <p data-success-msg>Tu pago fue recibido.</p>
+        <a class="btn-buy" href="index.html">Volver al marketplace</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="ml-footer">Flomai · Checkout rápido</footer>
 
   <script src="../js/flomai-store.js"></script>
-  <script src="marketplace.js"></script>
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+  <script src="checkout.js"></script>
 </body>
 </html>

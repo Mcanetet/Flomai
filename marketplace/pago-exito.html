@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago exitoso | Flomai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="ml-cart-page" style="max-width:640px;margin:48px auto;padding:0 16px">
+    <div class="ml-cart-summary">
+      <h1 style="margin-top:0;font-weight:500">Pago recibido</h1>
+      <p data-msg>Estamos confirmando tu compra…</p>
+      <a class="btn-buy" href="index.html" style="display:inline-flex;width:auto;margin-top:12px">Volver al marketplace</a>
+    </div>
+  </div>
+  <script src="../js/flomai-store.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get("order");
+    const provider = params.get("provider") || "online";
+    if (orderId && window.FlomaiStore) {
+      const order = FlomaiStore.getOrder(orderId);
+      if (order && order.status !== "pagado" && Array.isArray(order.items)) {
+        order.items.forEach((item) => {
+          const product = FlomaiStore.getProduct(item.id);
+          if (product) {
+            FlomaiStore.updateStock(item.id, Math.max(0, product.stock - item.qty));
+          }
+        });
+      }
+      FlomaiStore.updateOrder(orderId, {
+        status: "pagado",
+        paymentMethod: provider,
+        paidAt: new Date().toISOString(),
+      });
+      FlomaiStore.clearCart();
+      document.querySelector("[data-msg]").textContent =
+        `Pedido ${orderId} pagado con ${provider}. Te contactaremos para coordinar el despacho.`;
+    }
+  </script>
+</body>
+</html>
