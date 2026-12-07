@@ -115,7 +115,9 @@
     list.innerHTML = items
       .map(
         (i) => `<article class="ck-item">
-          <div class="ck-item-media"><img src="${i.product.image}" alt="" /></div>
+          <div class="ck-item-media" style="width:72px;height:72px;max-width:72px;max-height:72px;overflow:hidden;flex:0 0 72px;position:relative;border-radius:12px;">
+            <img class="ck-thumb" src="${i.product.image}" alt="" width="72" height="72" style="width:72px;height:72px;max-width:72px;max-height:72px;object-fit:cover;display:block;" />
+          </div>
           <div class="ck-item-info">
             <h3>${i.product.title}</h3>
             <p class="price">${S.formatCLP(i.product.price)} c/u</p>
