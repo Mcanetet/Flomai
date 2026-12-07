@@ -250,14 +250,18 @@
             const items = (o.items || [])
               .map((i) => `${i.qty}× ${i.title}`)
               .join("<br />");
+            const ship = o.shipping
+              ? `${o.shipping.carrier || "Blue Express"} · ${o.shipping.service || "—"} · ${S.formatCLP(o.shipping.price || 0)}`
+              : "Sin despacho";
             return `<tr>
               <td>${o.id}<br /><span style="color:#667788;font-size:.8rem">${new Date(o.createdAt).toLocaleString("es-CL")}</span></td>
               <td>
                 <strong>${o.buyer?.nombre || "—"}</strong><br />
                 ${o.buyer?.email || ""}<br />
-                ${o.buyer?.telefono || ""}
+                ${o.buyer?.telefono || ""}<br />
+                <span style="color:#667788;font-size:.8rem">${o.buyer?.comuna || ""} ${o.buyer?.direccion || ""}</span>
               </td>
-              <td>${items}</td>
+              <td>${items}<br /><span style="color:#667788;font-size:.8rem">${ship}</span></td>
               <td>${S.formatCLP(o.total)}</td>
               <td><span class="tag tag-ok">${o.status}</span></td>
             </tr>`;

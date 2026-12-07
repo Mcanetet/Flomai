@@ -226,6 +226,98 @@
   top: 78px;
 }
 
+.ck-shipping {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--ck-line);
+  border-radius: 12px;
+  background: #f8faf9;
+}
+
+.ck-shipping-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ck-shipping-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ck-ship-refresh {
+  border: 1px solid var(--ck-line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ck-brand);
+}
+
+.ck-ship-options {
+  display: grid;
+  gap: 8px;
+}
+
+.ck-ship-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ck-line);
+  background: #fff;
+  cursor: pointer;
+}
+
+.ck-ship-option.is-selected {
+  border-color: var(--ck-brand);
+  background: var(--ck-brand-soft);
+}
+
+.ck-ship-option strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.ck-ship-option small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ck-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.ck-ship-option .ship-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ck-breakdown {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ck-line);
+  border-bottom: 1px solid var(--ck-line);
+  font-size: 0.9rem;
+}
+
+.ck-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ck-muted);
+}
+
+.ck-breakdown strong { color: var(--ck-ink); }
+
 .ck-total {
   display: flex;
   justify-content: space-between;

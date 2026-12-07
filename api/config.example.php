@@ -25,4 +25,22 @@ return [
     // Conversión aproximada CLP -> USD para PayPal (ajusta según tu política)
     'clp_to_usd' => 0.00105,
   ],
+
+  // Blue Express: https://developers.blue.cl/  |  soporte: ecommerce
+  'bluexpress' => [
+    'api_key' => 'YOUR_BLUE_EXPRESS_API_KEY', // header x-api-key
+    'api_base' => 'https://public.api.blue.cl',
+    'pricing_path' => '/pricing/v2',
+    'domain' => 'flomai.cl',
+    'free_from' => 50000,
+    'fallback_express' => 3990,
+    'fallback_priority' => 5490,
+    'fallback_pickup' => 1990,
+    'origin' => [
+      'state' => 'Valparaíso',
+      'district' => 'Valparaíso',
+      'city' => 'Valparaíso',
+      'address' => 'Quinta Región, Chile',
+    ],
+  ],
 ];

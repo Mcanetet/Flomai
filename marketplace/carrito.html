@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Checkout rápido | Flomai</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="checkout.css?v=3" />
+  <link rel="stylesheet" href="checkout.css?v=4" />
 </head>
 <body class="checkout-page">
   <header class="checkout-top">
@@ -44,11 +44,29 @@
           <label>Teléfono
             <input name="telefono" required autocomplete="tel" placeholder="+56 9 ..." />
           </label>
-          <label class="full">Ciudad / dirección
-            <input name="direccion" required autocomplete="street-address" placeholder="Comuna, ciudad" />
+          <label>Comuna
+            <input name="comuna" required placeholder="Ej: Valparaíso" data-comuna />
+          </label>
+          <label class="full">Dirección
+            <input name="direccion" required autocomplete="street-address" placeholder="Calle, número, depto" />
           </label>
           <input type="hidden" name="empresa" value="" />
+          <input type="hidden" name="region" value="Valparaíso" />
         </form>
+
+        <div class="ck-shipping" data-shipping>
+          <div class="ck-shipping-head">
+            <h3>Despacho Blue Express</h3>
+            <button type="button" class="ck-ship-refresh" data-ship-refresh>Calcular</button>
+          </div>
+          <p class="ck-help" data-ship-help>Ingresa tu comuna para ver tarifas de envío.</p>
+          <div class="ck-ship-options" data-ship-options></div>
+        </div>
+
+        <div class="ck-breakdown">
+          <div><span>Productos</span><strong data-products-total>$0</strong></div>
+          <div><span>Despacho</span><strong data-shipping-total>$0</strong></div>
+        </div>
 
         <div class="ck-tabs" data-pay-tabs>
           <button type="button" class="is-active" data-pay-tab="mercadopago">Tarjeta</button>
@@ -84,8 +102,8 @@
 
   <footer class="checkout-foot">Flomai · Checkout seguro</footer>
 
-  <script src="../js/flomai-store.js?v=3"></script>
+  <script src="../js/flomai-store.js?v=4"></script>
   <script src="https://sdk.mercadopago.com/js/v2"></script>
-  <script src="checkout.js?v=3"></script>
+  <script src="checkout.js?v=4"></script>
 </body>
 </html>

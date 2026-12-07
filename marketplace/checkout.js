@@ -9,6 +9,8 @@
   let mpBrickController = null;
   let paypalRendered = false;
   let currentOrder = null;
+  let shippingOptions = [];
+  let selectedShipping = null;
 
   const setStatus = (msg, isError = false) => {
     const el = $("[data-pay-status]");
@@ -24,6 +26,15 @@
     el.classList.toggle("is-visible", Boolean(visible));
   };
 
+  const productsTotal = () => S.cartTotal();
+  const shippingTotal = () => Number(selectedShipping?.price || 0);
+  const grandTotal = () => productsTotal() + shippingTotal();
+
+  const estimatedWeight = () => {
+    const qty = S.cartCount() || 1;
+    return Math.max(0.5, qty * 0.4);
+  };
+
   const getBuyer = () => {
     const form = $("[data-checkout-form]");
     if (!form) return null;
@@ -33,27 +44,53 @@
       email: String(fd.get("email") || "").trim(),
       telefono: String(fd.get("telefono") || "").trim(),
       direccion: String(fd.get("direccion") || "").trim(),
+      comuna: String(fd.get("comuna") || "").trim(),
+      region: String(fd.get("region") || "Valparaíso").trim(),
       empresa: String(fd.get("empresa") || "").trim(),
     };
-    if (!buyer.nombre || !buyer.email || !buyer.telefono || !buyer.direccion) {
+    if (!buyer.nombre || !buyer.email || !buyer.telefono || !buyer.direccion || !buyer.comuna) {
       return null;
     }
     return buyer;
   };
 
+  const orderPayload = (buyer, method) => ({
+    buyer,
+    paymentMethod: method,
+    shipping: selectedShipping
+      ? {
+          id: selectedShipping.id,
+          carrier: selectedShipping.carrier,
+          service: selectedShipping.service,
+          code: selectedShipping.code,
+          price: selectedShipping.price,
+          eta: selectedShipping.eta,
+        }
+      : null,
+    items: S.cartDetails().map((i) => ({
+      id: i.id,
+      title: i.product.title,
+      qty: i.qty,
+      price: i.product.price,
+      image: i.product.image,
+    })),
+    subtotal: productsTotal(),
+    shippingTotal: shippingTotal(),
+    total: grandTotal(),
+  });
+
   const ensureOrder = (buyer, method) => {
+    if (!selectedShipping) {
+      setStatus("Elige una opción de despacho Blue Express.", true);
+      return null;
+    }
+
+    const payload = orderPayload(buyer, method);
+
     if (currentOrder && currentOrder.status === "esperando_pago") {
       S.updateOrder(currentOrder.id, {
-        buyer,
-        paymentMethod: method,
-        items: S.cartDetails().map((i) => ({
-          id: i.id,
-          title: i.product.title,
-          qty: i.qty,
-          price: i.product.price,
-          image: i.product.image,
-        })),
-        total: S.cartTotal(),
+        ...payload,
+        status: "esperando_pago",
       });
       currentOrder = S.getOrder(currentOrder.id);
       return currentOrder;
@@ -65,6 +102,10 @@
       clearCart: false,
       deductStock: false,
     });
+    if (currentOrder) {
+      S.updateOrder(currentOrder.id, payload);
+      currentOrder = S.getOrder(currentOrder.id);
+    }
     return currentOrder;
   };
 
@@ -80,6 +121,7 @@
       status: "pagado",
       paymentMethod: provider,
       providerRef: providerRef || null,
+      shipping: selectedShipping,
       paidAt: new Date().toISOString(),
     });
     S.clearCart();
@@ -89,21 +131,129 @@
     const success = $("[data-success-panel]");
     if (success) {
       success.hidden = false;
+      const shipTxt = selectedShipping
+        ? ` Despacho: ${selectedShipping.service} (${selectedShipping.carrier}).`
+        : "";
       $("[data-success-msg]").textContent =
-        `Pago confirmado. Pedido ${orderId}. Te contactaremos para coordinar el despacho.`;
+        `Pago confirmado. Pedido ${orderId}.${shipTxt} Te contactaremos para coordinar.`;
     }
     paintCart();
     setStatus("");
   };
 
+  const updateTotalsUi = () => {
+    const productsEl = $("[data-products-total]");
+    const shipEl = $("[data-shipping-total]");
+    const totalEl = $("[data-summary-total]");
+    if (productsEl) productsEl.textContent = S.formatCLP(productsTotal());
+    if (shipEl) {
+      shipEl.textContent = selectedShipping
+        ? selectedShipping.price === 0
+          ? "Gratis"
+          : S.formatCLP(selectedShipping.price)
+        : "—";
+    }
+    if (totalEl) totalEl.textContent = S.formatCLP(grandTotal());
+  };
+
+  const paintShippingOptions = () => {
+    const box = $("[data-ship-options]");
+    const help = $("[data-ship-help]");
+    if (!box) return;
+
+    if (!shippingOptions.length) {
+      box.innerHTML = "";
+      if (help) help.textContent = "Ingresa tu comuna y pulsa Calcular.";
+      return;
+    }
+
+    if (help) help.textContent = "Elige cómo quieres recibir tu pedido.";
+    box.innerHTML = shippingOptions
+      .map((opt) => {
+        const selected = selectedShipping?.id === opt.id;
+        return `<label class="ck-ship-option ${selected ? "is-selected" : ""}">
+          <input type="radio" name="shipping" value="${opt.id}" ${selected ? "checked" : ""} />
+          <span>
+            <strong>${opt.service}</strong>
+            <small>${opt.carrier} · ${opt.eta}<br />${opt.description || ""}</small>
+          </span>
+          <span class="ship-price">${opt.price === 0 ? "Gratis" : S.formatCLP(opt.price)}</span>
+        </label>`;
+      })
+      .join("");
+
+    $$('input[name="shipping"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        selectedShipping = shippingOptions.find((o) => o.id === input.value) || null;
+        paintShippingOptions();
+        updateTotalsUi();
+        currentOrder = null;
+        refreshPaymentWidgets();
+      });
+    });
+  };
+
+  const quoteShipping = async () => {
+    const comuna = $("[data-comuna]")?.value?.trim();
+    const direccion = $("[name='direccion']")?.value?.trim() || "";
+    const region = $("[name='region']")?.value?.trim() || "Valparaíso";
+    const help = $("[data-ship-help]");
+    const box = $("[data-ship-options]");
+
+    if (!comuna) {
+      if (help) help.textContent = "Escribe tu comuna para cotizar Blue Express.";
+      return;
+    }
+    if (!S.cartCount()) return;
+
+    if (help) help.textContent = "Cotizando con Blue Express…";
+    if (box) box.innerHTML = "";
+
+    try {
+      const res = await fetch("../api/bluexpress-quote.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          comuna,
+          region,
+          direccion,
+          cartTotal: productsTotal(),
+          weightKg: estimatedWeight(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok || !Array.isArray(data.options) || !data.options.length) {
+        throw new Error(data.error || "No hay tarifas disponibles");
+      }
+
+      shippingOptions = data.options;
+      selectedShipping = shippingOptions[0];
+      paintShippingOptions();
+      updateTotalsUi();
+      if (help) {
+        help.textContent =
+          data.source === "bluexpress"
+            ? "Tarifas en vivo Blue Express."
+            : data.message || "Tarifas estimadas Blue Express.";
+      }
+      currentOrder = null;
+      await refreshPaymentWidgets();
+    } catch (err) {
+      shippingOptions = [];
+      selectedShipping = null;
+      paintShippingOptions();
+      updateTotalsUi();
+      if (help) help.textContent = err.message || "No se pudo cotizar el despacho.";
+    }
+  };
+
   const paintCart = () => {
     const list = $("[data-cart-list]");
     const count = $("[data-summary-count]");
-    const total = $("[data-summary-total]");
     const items = S.cartDetails();
 
     if (count) count.textContent = String(S.cartCount());
-    if (total) total.textContent = S.formatCLP(S.cartTotal());
+    updateTotalsUi();
 
     if (!list) return;
 
@@ -138,7 +288,7 @@
         S.setCartQty(btn.dataset.remove, 0);
         currentOrder = null;
         paintCart();
-        refreshPaymentWidgets();
+        quoteShipping();
       })
     );
     $$("[data-inc]").forEach((btn) =>
@@ -147,7 +297,7 @@
         S.setCartQty(btn.dataset.inc, (item?.qty || 1) + 1);
         currentOrder = null;
         paintCart();
-        refreshPaymentWidgets();
+        quoteShipping();
       })
     );
     $$("[data-dec]").forEach((btn) =>
@@ -156,7 +306,7 @@
         S.setCartQty(btn.dataset.dec, (item?.qty || 1) - 1);
         currentOrder = null;
         paintCart();
-        refreshPaymentWidgets();
+        quoteShipping();
       })
     );
   };
@@ -178,7 +328,7 @@
   };
 
   const mountMercadoPagoBrick = async () => {
-    const amount = S.cartTotal();
+    const amount = grandTotal();
     const box = $("#mpPaymentBrick");
     if (!box) return;
 
@@ -188,13 +338,15 @@
       return;
     }
     setFallback("[data-mp-fallback]", false);
-    if (!amount) {
+    if (!amount || !S.cartCount()) {
       box.innerHTML = "";
       return;
     }
 
     if (mpBrickController?.unmount) {
-      try { mpBrickController.unmount(); } catch (_) {}
+      try {
+        mpBrickController.unmount();
+      } catch (_) {}
     }
     box.innerHTML = "";
 
@@ -214,32 +366,36 @@
           ticket: "all",
           bankTransfer: "all",
         },
-        visual: {
-          style: {
-            theme: "default",
-          },
-        },
       },
       callbacks: {
         onReady: () => setStatus(""),
         onError: (err) => setStatus(err?.message || "Error en el formulario de pago", true),
-        onSubmit: ({ formData }) => {
-          return new Promise(async (resolve, reject) => {
+        onSubmit: ({ formData }) =>
+          new Promise(async (resolve, reject) => {
             try {
               const buyer = getBuyer();
               if (!buyer) {
-                setStatus("Completa tus datos para pagar.", true);
+                setStatus("Completa tus datos y comuna.", true);
                 reject();
                 return;
               }
-              if (!S.cartCount()) {
-                setStatus("Tu carrito está vacío.", true);
+              if (!selectedShipping) {
+                setStatus("Elige despacho Blue Express.", true);
                 reject();
                 return;
               }
 
               const order = ensureOrder(buyer, "mercadopago");
+              if (!order) {
+                reject();
+                return;
+              }
               setStatus("Procesando pago…");
+
+              const paymentForm = {
+                ...formData,
+                transaction_amount: grandTotal(),
+              };
 
               const res = await fetch("../api/process-mercadopago-card.php", {
                 method: "POST",
@@ -247,21 +403,19 @@
                 body: JSON.stringify({
                   orderId: order.id,
                   buyer,
-                  amount: S.cartTotal(),
-                  formData,
+                  amount: grandTotal(),
+                  formData: paymentForm,
                 }),
               });
               const data = await res.json();
-              if (!res.ok || !data.ok) {
-                throw new Error(data.error || "No se pudo procesar el pago");
-              }
+              if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo procesar el pago");
 
               if (data.status === "approved") {
                 markPaid(order.id, "mercadopago", data.paymentId);
                 resolve();
               } else if (data.status === "in_process" || data.status === "pending") {
                 S.updateOrder(order.id, { status: "pendiente", providerRef: data.paymentId });
-                setStatus("Pago pendiente de acreditación. Te avisamos al confirmarse.", false);
+                setStatus("Pago pendiente de acreditación.", false);
                 resolve();
               } else {
                 throw new Error(`Pago ${data.status}. Intenta con otra tarjeta.`);
@@ -270,8 +424,7 @@
               setStatus(err.message || "Error al pagar", true);
               reject();
             }
-          });
-        },
+          }),
       },
     });
   };
@@ -304,34 +457,46 @@
       paypalRendered = false;
     }
 
-    if (!S.cartTotal()) {
+    if (!grandTotal()) {
       holder.innerHTML = "";
       return;
     }
 
     window.paypal
       .Buttons({
-        style: {
-          layout: "vertical",
-          color: "gold",
-          shape: "rect",
-          label: "pay",
-        },
+        style: { layout: "vertical", color: "gold", shape: "rect", label: "pay" },
         createOrder: async () => {
           const buyer = getBuyer();
           if (!buyer) {
-            setStatus("Completa tus datos para pagar.", true);
+            setStatus("Completa tus datos y comuna.", true);
             throw new Error("Datos incompletos");
           }
+          if (!selectedShipping) {
+            setStatus("Elige despacho Blue Express.", true);
+            throw new Error("Sin despacho");
+          }
           const order = ensureOrder(buyer, "paypal");
+          if (!order) throw new Error("No se pudo crear el pedido");
+
+          // Include shipping as an extra line for PayPal conversion
+          const items = [
+            ...order.items,
+            {
+              id: "shipping",
+              title: `Despacho ${selectedShipping.service}`,
+              qty: 1,
+              price: selectedShipping.price,
+            },
+          ];
+
           const res = await fetch("../api/create-paypal.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               orderId: order.id,
               buyer,
-              items: order.items,
-              total: order.total,
+              items,
+              total: grandTotal(),
             }),
           });
           const data = await res.json();
@@ -349,12 +514,9 @@
             body: JSON.stringify({ paypalOrderId: data.orderID }),
           });
           const result = await res.json();
-          if (!res.ok || !result.ok) {
-            throw new Error(result.error || "No se pudo capturar PayPal");
-          }
+          if (!res.ok || !result.ok) throw new Error(result.error || "No se pudo capturar PayPal");
           const localOrder =
-            currentOrder ||
-            S.getOrders().find((o) => o.providerRef === data.orderID);
+            currentOrder || S.getOrders().find((o) => o.providerRef === data.orderID);
           if (localOrder) markPaid(localOrder.id, "paypal", data.orderID);
           else setStatus("Pago PayPal recibido.", false);
         },
@@ -368,8 +530,8 @@
 
   const refreshPaymentWidgets = async () => {
     if (!S.cartCount()) {
-      $("#mpPaymentBrick") && ($("#mpPaymentBrick").innerHTML = "");
-      $("#paypalButtons") && ($("#paypalButtons").innerHTML = "");
+      if ($("#mpPaymentBrick")) $("#mpPaymentBrick").innerHTML = "";
+      if ($("#paypalButtons")) $("#paypalButtons").innerHTML = "";
       return;
     }
     await mountMercadoPagoBrick();
@@ -382,6 +544,8 @@
     $$("[data-pay-tab]").forEach((btn) =>
       btn.addEventListener("click", () => switchTab(btn.dataset.payTab))
     );
+    $("[data-ship-refresh]")?.addEventListener("click", quoteShipping);
+    $("[data-comuna]")?.addEventListener("blur", quoteShipping);
 
     try {
       await loadConfig();
@@ -391,9 +555,7 @@
 
     await refreshPaymentWidgets();
 
-    // Si cambian email/datos, rearmar brick con payer email
     $("[data-checkout-form]")?.addEventListener("change", () => {
-      // debounce light
       clearTimeout(window.__flomaiPayT);
       window.__flomaiPayT = setTimeout(() => refreshPaymentWidgets(), 400);
     });
