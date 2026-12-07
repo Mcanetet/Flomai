@@ -1,16 +1,15 @@
 :root {
-  --ml-yellow: #ffe600;
-  --ml-yellow-dark: #f5dc00;
-  --ml-blue: #3483fa;
-  --ml-blue-dark: #2968c8;
+  --ml-blue: #1f4a45;
+  --ml-blue-dark: #163a36;
   --ml-green: #00a650;
-  --ml-text: #333;
+  --ml-text: #1a1a1a;
   --ml-muted: #666;
   --ml-light: #999;
-  --ml-bg: #ebebeb;
+  --ml-bg: #f3f4f5;
   --ml-card: #fff;
   --ml-border: #e6e6e6;
-  --ml-header: #fff159;
+  --ml-header: #ffffff;
+  --ml-accent: #c6a46a;
   --font: "Proxima Nova", "Outfit", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -46,31 +45,37 @@ button, input, select { font: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 1px 0 rgba(0,0,0,.05);
+  border-bottom: 1px solid var(--ml-border);
+  box-shadow: 0 4px 18px rgba(15, 28, 26, 0.04);
 }
 .ml-header-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 14px 16px 10px;
   display: grid;
   grid-template-columns: 160px 1fr auto;
   gap: 16px;
   align-items: center;
 }
 .ml-logo img {
-  height: 36px;
+  height: 34px;
   width: auto;
   object-fit: contain;
-  background: #fff;
-  border-radius: 4px;
-  padding: 4px 8px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
 }
 .ml-search {
   display: flex;
   background: #fff;
-  border-radius: 2px;
+  border: 1px solid #d9dee3;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.ml-search:focus-within {
+  border-color: var(--ml-blue);
+  box-shadow: 0 0 0 3px rgba(31, 74, 69, 0.12);
 }
 .ml-search input {
   flex: 1;
@@ -78,13 +83,13 @@ button, input, select { font: inherit; }
   padding: 12px 14px;
   outline: none;
   min-width: 0;
+  background: transparent;
 }
 .ml-search button {
   border: 0;
-  background: #fff;
-  border-left: 1px solid #e6e6e6;
+  background: var(--ml-blue);
   padding: 0 16px;
-  color: var(--ml-muted);
+  color: #fff;
   cursor: pointer;
 }
 .ml-header-actions {
@@ -96,11 +101,16 @@ button, input, select { font: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(0,0,0,.06);
-  padding: 8px 12px;
-  border-radius: 4px;
+  background: #f3f6f5;
+  border: 1px solid #e2e8e6;
+  padding: 9px 12px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
+  color: var(--ml-blue);
+}
+.ml-cart:hover {
+  background: #eaf1ef;
 }
 .ml-cart span {
   background: var(--ml-blue);
@@ -120,13 +130,13 @@ button, input, select { font: inherit; }
 }
 
 .ml-nav {
-  background: var(--ml-header);
-  border-top: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+  border-top: 1px solid #eef1f3;
 }
 .ml-nav-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 16px 10px;
+  padding: 0 16px 12px;
   display: flex;
   gap: 18px;
   overflow-x: auto;
@@ -134,11 +144,18 @@ button, input, select { font: inherit; }
 }
 .ml-nav a {
   white-space: nowrap;
-  color: rgba(0,0,0,.7);
-  padding: 4px 0;
+  color: var(--ml-muted);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
 }
-.ml-nav a:hover,
-.ml-nav a.is-active { color: #000; font-weight: 600; }
+.ml-nav a:hover {
+  color: var(--ml-blue);
+}
+.ml-nav a.is-active {
+  color: var(--ml-blue);
+  font-weight: 600;
+  border-bottom-color: var(--ml-accent);
+}
 
 .ml-layout {
   max-width: 1200px;
@@ -401,7 +418,7 @@ button, input, select { font: inherit; }
 }
 .btn-buy { background: var(--ml-blue); color: #fff; }
 .btn-buy:hover { background: var(--ml-blue-dark); }
-.btn-cart { background: #d9e7fa; color: var(--ml-blue); }
+.btn-cart { background: #e8f1ef; color: var(--ml-blue); }
 .seller-box {
   margin-top: 18px;
   padding-top: 16px;
